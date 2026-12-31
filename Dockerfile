@@ -2,12 +2,14 @@ FROM node:24-slim AS base
 WORKDIR /app
 
 # Copy workspace manifests first for layer caching
-COPY package.json package-lock.json* ./
+COPY package.json ./
 COPY packages/shared/package.json ./packages/shared/
 COPY apps/server/package.json ./apps/server/
 COPY apps/web/package.json ./apps/web/
 
-RUN npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+# Install fresh inside Linux container so optional native deps
+# (e.g. @rollup/rollup-linux-x64-gnu, Linux esbuild) resolve cleanly
+RUN npm install --no-audit --no-fund
 
 # Copy source code
 COPY packages/shared ./packages/shared
