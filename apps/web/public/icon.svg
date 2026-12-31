@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="vela-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="vela-sail" x1="36" y1="24" x2="94" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4" />
+      <stop offset="100%" stop-color="#14B8A6" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#vela-bg)" />
+  <path
+    d="M36 92L64 24L92 92C78 82 50 82 36 92Z"
+    fill="url(#vela-sail)"
+  />
+  <path
+    d="M64 24L96 86C85 77 73 73 64 73V24Z"
+    fill="#FFFFFF"
+    fill-opacity="0.22"
+  />
+  <path
+    d="M32 100C49 91 79 91 96 100"
+    stroke="#5EEAD4"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+</svg>

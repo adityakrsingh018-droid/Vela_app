@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Vela">
+  <defs>
+    <linearGradient id="vela-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="vela-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#14B8A6" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#vela-bg)" />
+  <path
+    d="M64 74L118 186C122 194 134 194 138 186L192 74C195 68 190 61 183 61H160C155 61 151 64 149 68L128 118L107 68C105 64 101 61 96 61H73C66 61 61 68 64 74Z"
+    fill="url(#vela-accent)"
+  />
+  <circle cx="128" cy="70" r="10" fill="#F8FAFC" opacity="0.92" />
+</svg>

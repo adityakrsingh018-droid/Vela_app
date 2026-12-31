@@ -1,0 +1,16 @@
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.env
+**/.env
+!.env.example
+apps/server/data/*.sqlite*
+apps/server/data/uploads/
+apps/server/data/legacy-backup/
+apps/desktop/window-bounds.json
+apps/mobile/android/
+apps/mobile/ios/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,186 @@
+// Optional PostgreSQL Prisma schema for hosted/team deployments of Vela V2.
+// NO wallet / payment / red packet models.
+// Activate with DATABASE_MODE=postgres and DATABASE_URL in .env.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id
+  handle         String   @unique
+  displayName    String
+  avatarUrl      String
+  coverUrl       String?
+  bio            String
+  phone          String?
+  email          String?
+  status         String   @default("online")
+  statusMessage  String?
+  qrCode         String   @unique
+  isAi           Boolean  @default(false)
+  verified       Boolean  @default(false)
+  twoStepEnabled Boolean  @default(false)
+  accountDeleted Boolean  @default(false)
+  nickname       String?
+  pinned         Boolean  @default(false)
+  blocked        Boolean  @default(false)
+  favorite       Boolean  @default(false)
+  note           String?
+  tagsJson       Json     @default("[]")
+  lastSeenAt     DateTime @default(now())
+  createdAt      DateTime @default(now())
+}
+
+model Chat {
+  id                  String    @id
+  type                String
+  title               String
+  avatarUrl           String
+  description         String?
+  memberIds           String[]
+  adminIds            String[]
+  pinned              Boolean   @default(false)
+  muted               Boolean   @default(false)
+  archived            Boolean   @default(false)
+  favorite            Boolean   @default(false)
+  unreadCount         Int       @default(0)
+  unreadReminderAt    DateTime?
+  disappearingSeconds Int       @default(0)
+  communityId         String?
+  announcements       Json      @default("[]")
+  inviteCode          String?
+  shareHistory        Boolean   @default(true)
+  labels              String[]
+  customListIds       String[]
+  wallpaperId         String?
+  themeId             String?
+  draft               String?
+  lastMessagePreview  String?
+  lastMessageAt       DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  messages            Message[]
+}
+
+model Message {
+  id             String    @id
+  chatId         String
+  senderId       String
+  type           String
+  attachmentType String?
+  body           String
+  replyToId      String?
+  replyPrivately Boolean   @default(false)
+  formatting     String?
+  reactions      Json      @default("[]")
+  readBy         String[]
+  edited         Boolean   @default(false)
+  editedAt       DateTime?
+  deleted        Boolean   @default(false)
+  pinned         Boolean   @default(false)
+  starred        Boolean   @default(false)
+  forwarded      Boolean   @default(false)
+  viewOnce       Boolean   @default(false)
+  viewOnceOpened Boolean   @default(false)
+  scheduledFor   DateTime?
+  recalled       Boolean   @default(false)
+  expiresAt      DateTime?
+  location       Json?
+  contactCard    Json?
+  spamWarning    Json?
+  language       String?
+  metadata       Json?
+  createdAt      DateTime  @default(now())
+  chat           Chat      @relation(fields: [chatId], references: [id], onDelete: Cascade)
+}
+
+model CallRecord {
+  id             String    @id
+  chatId         String?
+  peerId         String
+  type           String
+  direction      String
+  status         String
+  durationSec    Int       @default(0)
+  isGroup        Boolean   @default(false)
+  participantIds String[]
+  missedCount    Int       @default(0)
+  quality        String    @default("auto")
+  transferredTo  String?
+  startedAt      DateTime  @default(now())
+  endedAt        DateTime?
+}
+
+model CallLink {
+  id        String    @id
+  code      String    @unique
+  url       String
+  title     String
+  isVideo   Boolean   @default(true)
+  createdBy String
+  active    Boolean   @default(true)
+  expiresAt DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model ContentReport {
+  id         String   @id
+  targetType String
+  targetId   String
+  reason     String
+  details    String?
+  reporterId String
+  status     String   @default("submitted")
+  createdAt  DateTime @default(now())
+}
+
+model BusinessProfile {
+  id             String  @id
+  name           String
+  handle         String  @unique
+  category       String
+  description    String
+  address        String
+  phone          String
+  email          String
+  website        String?
+  hours          String
+  avatarUrl      String
+  verified       Boolean @default(false)
+  autoGreeting   Json
+  awayMessage    Json
+  customerLabels Json    @default("[]")
+}
+
+model ProductItem {
+  id           String   @id
+  businessId   String
+  name         String
+  sku          String?
+  description  String
+  priceLabel   String
+  category     String
+  imageUrl     String
+  inStock      Boolean  @default(true)
+  inquiryCount Int      @default(0)
+  tags         String[]
+}
+
+model LinkedDeviceSession {
+  id           String   @id
+  deviceName   String
+  platform     String
+  browser      String?
+  location     String
+  ipMasked     String
+  current      Boolean  @default(false)
+  active       Boolean  @default(true)
+  lastActiveAt DateTime @default(now())
+  createdAt    DateTime @default(now())
+}

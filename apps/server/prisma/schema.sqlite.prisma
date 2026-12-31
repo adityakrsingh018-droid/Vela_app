@@ -1,0 +1,382 @@
+// Optional Prisma schema mirroring Vela V2's local-first SQLite database.
+// NO wallet / payment / red packet models.
+// Note: @vela/server runs directly on Node's built-in `node:sqlite` by default.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("SQLITE_DATABASE_URL")
+}
+
+model User {
+  id             String   @id
+  handle         String   @unique
+  displayName    String
+  avatarUrl      String
+  coverUrl       String?
+  bio            String
+  phone          String?
+  email          String?
+  status         String   @default("online")
+  statusMessage  String?
+  qrCode         String   @unique
+  isAi           Boolean  @default(false)
+  verified       Boolean  @default(false)
+  twoStepEnabled Boolean  @default(false)
+  accountDeleted Boolean  @default(false)
+  nickname       String?
+  pinned         Boolean  @default(false)
+  blocked        Boolean  @default(false)
+  favorite       Boolean  @default(false)
+  note           String?
+  tagsJson       String   @default("[]")
+  lastSeenAt     String
+  createdAt      String
+}
+
+model Chat {
+  id                  String    @id
+  type                String
+  title               String
+  avatarUrl           String
+  description         String?
+  memberIdsJson       String
+  adminIdsJson        String
+  pinned              Boolean   @default(false)
+  muted               Boolean   @default(false)
+  archived            Boolean   @default(false)
+  favorite            Boolean   @default(false)
+  unreadCount         Int       @default(0)
+  unreadReminderAt    String?
+  disappearingSeconds Int       @default(0)
+  communityId         String?
+  announcementsJson   String    @default("[]")
+  inviteCode          String?
+  shareHistory        Boolean   @default(true)
+  labelsJson          String    @default("[]")
+  customListIdsJson   String    @default("[]")
+  wallpaperId         String?
+  themeId             String?
+  draft               String?
+  lastMessagePreview  String?
+  lastMessageAt       String?
+  createdAt           String
+  updatedAt           String
+  messages            Message[]
+}
+
+model Message {
+  id              String  @id
+  chatId          String
+  senderId        String
+  type            String
+  attachmentType  String?
+  body            String
+  replyToId       String?
+  replyPrivately  Boolean @default(false)
+  formatting      String?
+  reactionsJson   String  @default("[]")
+  readByJson      String  @default("[]")
+  edited          Boolean @default(false)
+  editedAt        String?
+  deleted         Boolean @default(false)
+  pinned          Boolean @default(false)
+  starred         Boolean @default(false)
+  forwarded       Boolean @default(false)
+  viewOnce        Boolean @default(false)
+  viewOnceOpened  Boolean @default(false)
+  scheduledFor    String?
+  recalled        Boolean @default(false)
+  expiresAt       String?
+  locationJson    String?
+  contactCardJson String?
+  spamWarningJson String?
+  language        String?
+  metadataJson    String?
+  createdAt       String
+  chat            Chat    @relation(fields: [chatId], references: [id], onDelete: Cascade)
+}
+
+model Community {
+  id            String  @id
+  name          String
+  description   String
+  avatarUrl     String
+  bannerUrl     String?
+  ownerId       String
+  memberIdsJson String
+  chatIdsJson   String
+  verified      Boolean @default(false)
+  createdAt     String
+}
+
+model StatusItem {
+  id            String  @id
+  userId        String
+  type          String
+  caption       String
+  mediaUrl      String?
+  bgColor       String?
+  audience      String  @default("contacts")
+  viewedByJson  String  @default("[]")
+  reactionsJson String  @default("[]")
+  expiresAt     String
+  createdAt     String
+}
+
+model MomentPost {
+  id            String          @id
+  authorId      String
+  body          String
+  mediaUrlsJson String          @default("[]")
+  locationLabel String?
+  hashtagsJson  String          @default("[]")
+  likedByJson   String          @default("[]")
+  reactionsJson String          @default("[]")
+  reposts       Int             @default(0)
+  visibility    String          @default("contacts")
+  createdAt     String
+  comments      MomentComment[]
+}
+
+model MomentComment {
+  id            String     @id
+  momentId      String
+  userId        String
+  body          String
+  replyToUserId String?
+  createdAt     String
+  moment        MomentPost @relation(fields: [momentId], references: [id], onDelete: Cascade)
+}
+
+model CreatorProfile {
+  id          String  @id
+  userId      String?
+  handle      String  @unique
+  displayName String
+  avatarUrl   String
+  bio         String
+  category    String
+  followers   Int     @default(0)
+  following   Boolean @default(false)
+  verified    Boolean @default(false)
+  live        Boolean @default(false)
+  totalViews  Int     @default(0)
+}
+
+model ShortVideo {
+  id           String               @id
+  creatorId    String
+  title        String
+  caption      String
+  coverUrl     String
+  videoUrl     String?
+  durationSec  Int                  @default(30)
+  hashtagsJson String               @default("[]")
+  likedByJson  String               @default("[]")
+  views        Int                  @default(0)
+  reposts      Int                  @default(0)
+  createdAt    String
+  comments     ShortVideoComment[]
+}
+
+model ShortVideoComment {
+  id        String     @id
+  videoId   String
+  userId    String
+  body      String
+  createdAt String
+  video     ShortVideo @relation(fields: [videoId], references: [id], onDelete: Cascade)
+}
+
+model LiveStream {
+  id        String  @id
+  creatorId String
+  title     String
+  category  String
+  coverUrl  String
+  active    Boolean @default(true)
+  viewers   Int     @default(0)
+  tagsJson  String  @default("[]")
+  startedAt String
+}
+
+model ContentReport {
+  id         String  @id
+  targetType String
+  targetId   String
+  reason     String
+  details    String?
+  reporterId String
+  status     String  @default("submitted")
+  createdAt  String
+}
+
+model StickerPack {
+  id           String  @id
+  name         String
+  description  String
+  author       String
+  icon         String
+  isAnimated   Boolean @default(false)
+  installed    Boolean @default(true)
+  favorite     Boolean @default(false)
+  stickersJson String  @default("[]")
+}
+
+model GifItem {
+  id         String @id
+  title      String
+  category   String
+  tagsJson   String @default("[]")
+  previewUrl String
+}
+
+model OfficialAccount {
+  id                   String  @id
+  name                 String
+  handle               String  @unique
+  category             String
+  description          String
+  avatarUrl            String
+  bannerUrl            String?
+  verified             Boolean @default(false)
+  followerCount        Int     @default(0)
+  following            Boolean @default(false)
+  notificationsEnabled Boolean @default(false)
+  latestPostsJson      String  @default("[]")
+}
+
+model MiniProgram {
+  id               String  @id
+  name             String
+  category         String
+  description      String
+  icon             String
+  accentColor      String
+  url              String
+  pinned           Boolean @default(false)
+  rating           Float   @default(4.8)
+  activeUsersLabel String
+}
+
+model MiniGame {
+  id           String @id
+  name         String
+  category     String
+  description  String
+  icon         String
+  accentColor  String
+  rating       Float  @default(4.8)
+  playersLabel String
+  playableKey  String
+}
+
+model BusinessProfile {
+  id                 String  @id
+  name               String
+  handle             String  @unique
+  category           String
+  description        String
+  address            String
+  phone              String
+  email              String
+  website            String?
+  hours              String
+  avatarUrl          String
+  verified           Boolean @default(false)
+  autoGreetingJson   String
+  awayMessageJson    String
+  customerLabelsJson String  @default("[]")
+}
+
+model ProductItem {
+  id           String  @id
+  businessId   String
+  name         String
+  sku          String?
+  description  String
+  priceLabel   String
+  category     String
+  imageUrl     String
+  inStock      Boolean @default(true)
+  inquiryCount Int     @default(0)
+  tagsJson     String  @default("[]")
+}
+
+model Coupon {
+  id            String  @id
+  code          String  @unique
+  title         String
+  description   String
+  businessName  String
+  discountLabel String
+  expiresAt     String
+  claimed       Boolean @default(false)
+  redeemed      Boolean @default(false)
+}
+
+model Appointment {
+  id           String  @id
+  serviceName  String
+  providerName String
+  category     String
+  date         String
+  timeSlot     String
+  notes        String?
+  status       String  @default("confirmed")
+  createdAt    String
+}
+
+model QuickReply {
+  id       String @id
+  shortcut String @unique
+  title    String
+  body     String
+  category String
+}
+
+model CallRecord {
+  id                 String  @id
+  chatId             String?
+  peerId             String
+  type               String
+  direction          String
+  status             String
+  durationSec        Int     @default(0)
+  isGroup            Boolean @default(false)
+  participantIdsJson String  @default("[]")
+  missedCount        Int     @default(0)
+  quality            String  @default("auto")
+  transferredTo      String?
+  startedAt          String
+  endedAt            String?
+}
+
+model CallLink {
+  id        String  @id
+  code      String  @unique
+  url       String
+  title     String
+  isVideo   Boolean @default(true)
+  createdBy String
+  active    Boolean @default(true)
+  expiresAt String?
+  createdAt String
+}
+
+model LinkedDeviceSession {
+  id           String  @id
+  deviceName   String
+  platform     String
+  browser      String?
+  location     String
+  ipMasked     String
+  current      Boolean @default(false)
+  active       Boolean @default(true)
+  lastActiveAt String
+  createdAt    String
+}

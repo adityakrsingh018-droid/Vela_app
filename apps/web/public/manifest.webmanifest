@@ -1,0 +1,18 @@
+{
+  "name": "Vela — Super-App Messenger",
+  "short_name": "Vela",
+  "description": "Messaging, Moments, Mini-Programs, Wallet, Calls, and Gemini AI in one super-app.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F172A",
+  "theme_color": "#1E3A8A",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

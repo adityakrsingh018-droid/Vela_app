@@ -1,0 +1,29 @@
+{
+  "name": "vela",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vela — Unified local-first messaging & super-app workspace",
+  "workspaces": [
+    "packages/shared",
+    "apps/server",
+    "apps/web",
+    "apps/desktop",
+    "apps/mobile"
+  ],
+  "scripts": {
+    "dev": "npm run dev:server",
+    "dev:server": "npm run dev --workspace=@vela/server",
+    "dev:web": "npm run dev --workspace=@vela/web",
+    "dev:desktop": "npm run dev --workspace=@vela/desktop",
+    "build": "npm run build --workspace=@vela/shared && npm run build --workspace=@vela/server && npm run build --workspace=@vela/web",
+    "build:shared": "npm run build --workspace=@vela/shared",
+    "build:server": "npm run build --workspace=@vela/server",
+    "build:web": "npm run build --workspace=@vela/web",
+    "start": "npm run start --workspace=@vela/server",
+    "typecheck": "npm run typecheck --workspace=@vela/shared && npm run typecheck --workspace=@vela/server",
+    "test": "npm run test --workspace=@vela/server"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
